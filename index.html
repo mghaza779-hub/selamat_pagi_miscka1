@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Selamat Pagii MISCKA</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family: Arial, sans-serif;
+    overflow:hidden;
+}
+
+/* Card */
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    animation:fade 2s;
+}
+
+h1{
+    font-size:35px;
+    color:#ff4d6d;
+    animation:pop 1.5s infinite alternate;
+}
+
+p{
+    font-size:18px;
+    margin-top:10px;
+}
+
+/* Button WA */
+button{
+    margin-top:20px;
+    padding:15px 25px;
+    border:none;
+    border-radius:30px;
+    background:#25D366;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* Animasi */
+@keyframes pop{
+    from{transform:scale(1);}
+    to{transform:scale(1.1);}
+}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(40px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* Love jatuh */
+.love{
+    position:absolute;
+    color:red;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-100px);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Selamat Pagii ☀️</h1>
+    <p>Hai MISCKA 💖</p>
+    <p>Selamat pagii, semoga harimu menyenangkan yaa 😊</p>
+
+    <button onclick="balasWA()">Balas Aku 💬</button>
+</div>
+
+<script>
+
+/* tombol WhatsApp */
+function balasWA(){
+    let pesan = "Selamat pagii juga 😊";
+    window.location.href =
+    "https://wa.me/6282273119726?text=" + encodeURIComponent(pesan);
+}
+
+/* efek love jatuh */
+function createLove(){
+    const love = document.createElement("div");
+    love.classList.add("love");
+    love.innerHTML="❤️";
+
+    love.style.left=Math.random()*100+"vw";
+    love.style.fontSize=(20+Math.random()*20)+"px";
+    love.style.animationDuration=(3+Math.random()*5)+"s";
+
+    document.body.appendChild(love);
+
+    setTimeout(()=>love.remove(),7000);
+}
+
+setInterval(createLove,400);
+
+</script>
+
+</body>
+</html>
